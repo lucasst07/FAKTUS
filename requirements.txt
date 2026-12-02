@@ -4,3 +4,5 @@ pydantic>=2.7,<3.0
 networkx>=3.4,<4.0
 spacy>=3.8,<4.0
 requests
+psycopg[binary]>=3.2,<4.0
+https://github.com/explosion/spacy-models/releases/download/pt_core_news_lg-3.8.0/pt_core_news_lg-3.8.0-py3-none-any.whlgit

@@ -1,10 +1,11 @@
 
 import json
 import requests
+import sys
 from pathlib import Path
 
 # URL do endpoint
-URL = "http://127.0.0.1:8000/verify-news"
+URL = "http://127.0.0.1:8001/verify-news"
 
 # Caminho do arquivo de notícia
 CAMINHO_NOTICIA = (
@@ -13,6 +14,7 @@ CAMINHO_NOTICIA = (
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
 
     # 1. Carregar notícia
     texto = CAMINHO_NOTICIA.read_text(

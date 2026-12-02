@@ -16,7 +16,7 @@ from app.models.analise import TriplaAvaliada
 def _mostrar_resultado(quantidade: int, tau: float, texto: str) -> None:
     print("========== RESULTADO FINAL ==========", flush=True)
     print(f"Total de triplas verificadas: {quantidade}", flush=True)
-    print(f"Valor de verdade médio: {tau:.6f}", flush=True)
+    print(f"Valor de verdade médio: {tau:.3f}", flush=True)
     print(f"Notícia: {texto}", flush=True)
 
 def verificar_por_sentenca(
@@ -96,7 +96,7 @@ def verificar_por_sentenca(
                     )
                 )
 
-            print(f"  Tripla {i}: {tripla} | τ = {tau:.6f}", flush=True)
+            print(f"  Tripla {i}: {tripla} | tau = {tau:.2f}", flush=True)
 
         # Um τ igual a 0.0 participa da média. Se a lista estiver vazia,
         # None representa ausência de avaliação e aparece como null no JSON.
@@ -105,10 +105,10 @@ def verificar_por_sentenca(
         print(f"\n[3] Resultado da sentença {numero}", flush=True)
         if tau_medio is None:
             print(f"  {descartes[0]}", flush=True)
-            print("  τ médio: sem triplas para avaliar", flush=True)
+            print("  tau medio: sem triplas para avaliar", flush=True)
         else:
             print(f"  Triplas avaliadas: {len(valores)}", flush=True)
-            print(f"  τ médio: {tau_medio:.6f}", flush=True)
+            print(f"  tau medio: {tau_medio:.2f}", flush=True)
 
         # Inclui a sentença completa na resposta, mesmo quando τ é nulo.
         resultados.append({
@@ -170,7 +170,7 @@ def verificar_sentenca(
     for sujeito, relacao, objeto in triplas:
         # Consultar diretamente: NÃO normalizar os nomes das entidades.
         tau = calcular_valor_verdade(grafo, sujeito, objeto)
-        print(f"Tripla: [{sujeito}, {relacao}, {objeto}] | τ = {tau:.6f}", flush=True)
+        print(f"Tripla: [{sujeito}, {relacao}, {objeto}] | tau = {tau:.2f}", flush=True)
         soma_tau += tau
 
     tau_final = soma_tau / len(triplas)

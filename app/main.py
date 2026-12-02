@@ -5,11 +5,11 @@ from contextlib import asynccontextmanager
 
 import spacy
 from fastapi import FastAPI, HTTPException, Request, Response
-
+import os
 from app.core.graph_loader import carregar_grafo
 from app.core.orchestrator import verificar_por_sentenca
 from app.models.schemas import NewsRequest, VerificationResponse
-from app.core.repository import RepositorioAnalises
+from app.core.repository_postgres import RepositorioAnalisesPostgres
 from app.models.analise import TriplaAvaliada
 
 logging.basicConfig(level=logging.INFO)
@@ -23,8 +23,13 @@ async def lifespan(app: FastAPI):
     app.state.grafo = carregar_grafo()  # data/grafo.json
     app.state.nlp = spacy.load(SPACY_MODEL)
     logger.info("Modelo spaCy carregado: %s", SPACY_MODEL)
-    app.state.analises = RepositorioAnalises()
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        raise RuntimeError("Defina DATABASE_URL para conectar o FAKTUS ao PostgreSQL.")
+
+    app.state.analises = RepositorioAnalisesPostgres(database_url)
     app.state.analises.inicializar()
+    logger.info("PostgreSQL pronto para receber as análises do FAKTUS.")
     yield
 
 
@@ -68,10 +73,9 @@ def verify_news(payload: NewsRequest, request: Request, response: Response):
         id_texto = request.app.state.analises.salvar_analise(texto, detalhes)
 
         logger.info(
-            "Análise salva | id_texto=%s | triplas=%d | banco=%s",
+            "Análise salva no PostgreSQL | id_texto=%s | triplas=%d",
             id_texto,
             len(detalhes),
-            request.app.state.analises.caminho.resolve(),
         )
 
         response.headers["X-Id-Texto"] = id_texto
