@@ -14,7 +14,7 @@ from app.models.analise import TriplaAvaliada
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
-SPACY_MODEL = "pt_core_news_sm"
+SPACY_MODEL = "pt_core_news_lg"
 
 
 @asynccontextmanager
